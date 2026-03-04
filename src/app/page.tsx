@@ -1,65 +1,74 @@
-import Image from "next/image";
+import SubjectCard from "@/components/SubjectCard";
 
 export default function Home() {
+  const subjects = [
+    {
+      title: "Epilepsi Nöbeti",
+      description: "Bir arkadaşın nöbet geçiriyorsa ne yapmalısın? Sakin ol ve adımları izle!",
+      href: "/epilepsi",
+      color: "bg-primary/20 border-primary/40 hover:bg-primary/30",
+      iconName: "Brain",
+    },
+    {
+      title: "Burun Kanaması",
+      description: "Burnun mu kanıyor? Burnu doğru şekilde tutmayı ve başını eğmeyi öğrenelim.",
+      href: "/burun-kanamasi",
+      color: "bg-secondary/20 border-secondary/40 hover:bg-secondary/30",
+      iconName: "Droplet",
+    },
+    {
+      title: "Düşme ve Çarpma",
+      description: "Oyun oynarken düştün mü? Ufak tefek sıyrıklar ve şişlikler için ipuçları.",
+      href: "/dusme-carpma",
+      color: "bg-tertiary/20 border-tertiary/40 hover:bg-tertiary/30",
+      iconName: "Activity",
+    },
+    {
+      title: "Heimlich Manevrası",
+      description: "Biri nefes almakta zorlanıyorsa ona nasıl yardımcı olabileceğini gör!",
+      href: "/heimlich",
+      color: "bg-quaternary/20 border-quaternary/40 hover:bg-quaternary/30",
+      iconName: "HeartPulse",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen p-6 md:p-12 lg:p-20 flex flex-col items-center max-w-6xl mx-auto">
+      {/* Hero Section */}
+      <section className="text-center mb-16 mt-8 md:mt-12 animate-in fade-in slide-in-from-bottom-6 duration-1000">
+        <div className="inline-flex items-center gap-2 bg-white/60 px-6 py-2 rounded-full mb-6 border-2 border-slate-100/50 shadow-sm">
+          <span className="text-xl">🚑</span>
+          <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-quaternary">
+            Hayat Kurtaran Bilgiler
+          </span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <h1 className="text-5xl md:text-7xl font-black text-slate-800 tracking-tight mb-8">
+          İlk Yardım <span className="text-primary relative inline-block">
+            Kahramanları
+            <svg className="absolute w-full h-4 -bottom-2 left-0 text-secondary" viewBox="0 0 100 20" preserveAspectRatio="none">
+              <path d="M0 10 Q 50 20 100 10" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
+            </svg>
+          </span>
+        </h1>
+        <p className="text-xl md:text-2xl text-slate-600 font-semibold max-w-3xl mx-auto leading-relaxed mt-10">
+          Ufak kazalarda ne yapacağını biliyor musun? Gel beraber öğrenelim ve sen de çevrendekiler için bir kahraman ol! 🦸‍♂️🦸‍♀️
+        </p>
+      </section>
+
+      {/* Cards Section */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 w-full mt-4">
+        {subjects.map((subject, index) => (
+          <SubjectCard
+            key={subject.title}
+            title={subject.title}
+            description={subject.description}
+            href={subject.href}
+            color={subject.color}
+            iconName={subject.iconName}
+            delay={index * 0.15}
+          />
+        ))}
+      </section>
+    </main>
   );
 }

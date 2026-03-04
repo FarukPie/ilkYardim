@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #FF9B9B; /* Soft Pink / Coral */
+  --color-secondary: #FFD28F; /* Soft Warm Yellow */
+  --color-tertiary: #A2E9C1; /* Soft Mint Green */
+  --color-quaternary: #9AD0F5; /* Soft Sky Blue */
+  --color-background: #FAFAFE; /* Very light slate/blue off-white */
+  --color-foreground: #334155; /* Slate 700 */
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAFE;
+  --foreground: #334155;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base styles focusing on soft aesthetics */
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
